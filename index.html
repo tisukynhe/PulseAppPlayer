@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Pulse — Música</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Pulse início"><span class="brand-mark">♫</span><span>pulse</span></a>
+      <nav class="side-nav" aria-label="Navegação principal">
+        <button class="nav-link active" data-view="home"><span>⌂</span> Início</button>
+        <button class="nav-link" data-view="search"><span>⌕</span> Explorar</button>
+        <button class="nav-link" data-view="library"><span>▤</span> Biblioteca</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <p class="eyebrow">SUA COLEÇÃO</p>
+        <p class="side-hint">Suas músicas curtidas aparecem aqui.</p>
+        <button class="text-button" data-view="library">Ver curtidas <span>↗</span></button>
+      </div>
+      <div class="sidebar-footer">Feito para curtir o momento.</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">♫</span> pulse</div>
+        <div class="top-actions">
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Busque músicas, artistas e vídeos..." autocomplete="off">
+            <kbd>Enter</kbd>
+          </label>
+          <button class="avatar" id="settingsButton" aria-label="Configurações">P</button>
+        </div>
+      </header>
+
+      <section class="content-view active" id="homeView">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow hero-eyebrow">SEU SOM. SEU MOMENTO.</span>
+            <h1>Encontre o seu<br><em>próximo ritmo.</em></h1>
+            <p>Explore sons novos, revisite favoritos e deixe a música acompanhar seu dia.</p>
+            <button class="primary-button" id="heroExplore">⌕ <span>Explorar músicas</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orb orb-one"></div><div class="orb orb-two"></div>
+            <div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="hero-note">♫</span>
+          </div>
+        </div>
+        <div class="section-heading">
+          <div><span class="eyebrow">COMECE POR AQUI</span><h2>Descubra algo novo</h2></div>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-card quick-purple" data-query="hits atuais">
+            <span class="quick-icon">✦</span><strong>Hits atuais</strong><small>O que está em alta</small>
+          </button>
+          <button class="quick-card quick-blue" data-query="indie pop">
+            <span class="quick-icon">◒</span><strong>Indie & alternativo</strong><small>Novas atmosferas</small>
+          </button>
+          <button class="quick-card quick-orange" data-query="lofi beats">
+            <span class="quick-icon">☾</span><strong>Foco tranquilo</strong><small>Deixe fluir</small>
+          </button>
+          <button class="quick-card quick-green" data-query="rock classics">
+            <span class="quick-icon">⚡</span><strong>Rock essencial</strong><small>Energia no máximo</small>
+          </button>
+        </div>
+        <div class="section-heading result-heading">
+          <div><span class="eyebrow">SUA PRÓXIMA DESCOBERTA</span><h2>Em destaque</h2></div>
+          <button class="text-button" id="loadFeatured">Atualizar <span>↻</span></button>
+        </div>
+        <div class="track-grid" id="featuredGrid">
+          <div class="empty-state"><span class="loader"></span><p>Carregando sugestões…</p></div>
+        </div>
+      </section>
+
+      <section class="content-view" id="searchView">
+        <div class="page-intro"><span class="eyebrow">PESQUISA</span><h1>O que você quer ouvir?</h1><p>Pesquise no catálogo de vídeos do YouTube.</p></div>
+        <div class="search-results-meta" id="searchMeta">Digite algo na barra de pesquisa para começar.</div>
+        <div class="track-grid" id="searchGrid"></div>
+      </section>
+
+      <section class="content-view" id="libraryView">
+        <div class="page-intro"><span class="eyebrow">SUA MÚSICA</span><h1>Biblioteca</h1><p>Uma coleção dos sons que você marcou com ♥.</p></div>
+        <div class="track-grid" id="libraryGrid"></div>
+      </section>
+
+      <footer class="main-footer">Pulse <span>•</span> A música começa aqui.</footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navegação mobile">
+    <button class="nav-link active" data-view="home"><span>⌂</span><small>Início</small></button>
+    <button class="nav-link" data-view="search"><span>⌕</span><small>Explorar</small></button>
+    <button class="nav-link" data-view="library"><span>▤</span><small>Biblioteca</small></button>
+  </nav>
+
+  <section class="player" id="player">
+    <div class="now-playing">
+      <img id="playerThumb" src="" alt="" class="player-thumb">
+      <div class="now-playing-text"><strong id="playerTitle">Escolha uma música</strong><span id="playerArtist">Seu próximo som espera por você</span></div>
+      <button class="like-button player-like" id="playerLike" aria-label="Curtir música">♡</button>
+    </div>
+    <div class="player-center">
+      <div class="player-controls">
+        <button id="prevButton" class="control-button" aria-label="Anterior">|‹</button>
+        <button id="playButton" class="play-button" aria-label="Reproduzir">▶</button>
+        <button id="nextButton" class="control-button" aria-label="Próxima">›|</button>
+      </div>
+      <div class="progress-row"><span id="currentTime">0:00</span><input id="progress" type="range" min="0" max="100" value="0" aria-label="Progresso da reprodução"><span id="duration">0:00</span></div>
+    </div>
+    <div class="player-extra"><span>♫</span><div class="volume-wrap"><span>−</span><input id="volume" type="range" min="0" max="100" value="75" aria-label="Volume"><span>＋</span></div></div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="youtubePlayer" class="youtube-player" aria-hidden="true"></div>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
